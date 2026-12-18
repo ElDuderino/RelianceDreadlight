@@ -275,7 +275,7 @@ export function drawRaiders(ctx, t, info) {
   const ctl = [
     ['ARROWS / WASD', 'STEER, GAS, BRAKE'],
     ['SPACE', 'NITRO BOOST'],
-    ['SHIFT / X', 'DROP-POST BEHIND YOU'],
+    ['X / Z', 'DROP-POST BEHIND YOU'],
     ['ENTER', 'START'],
     ['C', 'INSERT COIN'],
     ['P / ESC', 'PAUSE'],

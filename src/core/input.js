@@ -6,7 +6,7 @@ const KEYMAP = {
   ArrowUp: 'up', KeyW: 'up',
   ArrowDown: 'down', KeyS: 'down',
   Space: 'boost',
-  ShiftLeft: 'drop', ShiftRight: 'drop', KeyX: 'drop', KeyK: 'drop',
+  KeyX: 'drop', KeyZ: 'drop', KeyK: 'drop', // not Shift: tapping it on Windows triggers Sticky Keys
   KeyC: 'coin', Digit5: 'coin',
   Enter: 'start', NumpadEnter: 'start', Digit1: 'start',
   KeyP: 'pause', Escape: 'pause',

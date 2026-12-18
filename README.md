@@ -24,7 +24,7 @@ modules over `file://`. Any static host (GitHub Pages, S3, Netlify) works as-is.
 |---|---|---|
 | Steer / gas / brake | Arrows or WASD | Left stick / D-pad, RT / LT |
 | Nitro boost | Space | A |
-| Drop-Post (fires a crash-rated post behind you) | Shift or X | B / X / bumpers |
+| Drop-Post (fires a crash-rated post behind you) | X or Z | B / X / bumpers |
 | Start | Enter | Start |
 | Insert coin | C | Select |
 | Pause | P or Esc | |
@@ -42,6 +42,7 @@ modules over `file://`. Any static host (GitHub Pages, S3, Netlify) works as-is.
   - **Crash-rated:** a dead stop. Up to −44% armor.
 - **Raiders** (Rammer, Tailgater, Dropper, Blocker) are stopped cold by crash-rated bollards. 1000 points × chain multiplier.
 - **The Dreadnought** steers around posts. It's only vulnerable while charging, when it flashes red and locks its lane, or when it hits a Drop-Post.
+- From **World 4** the Dreadnought can follow one charge straight away with a second, faster one. From **World 5** raider escorts ride in with it.
 - **Five worlds:** Downtown Dusk → Harbor Night → Stadium Gameday → Capitol Quarter → Neon Expressway. After that, Lap 2 loops back faster, with more crash-rated posts and smarter raiders.
 
 ## Tech notes

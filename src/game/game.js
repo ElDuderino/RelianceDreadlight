@@ -80,6 +80,7 @@ export class Game {
     this.civT = 2;
     this.pickT = 6;
     this.boss = null;
+    this.escortWarned = false;
     this.raidersWorld = 0;
     this.tally = null;
     this.pY = 340;
@@ -577,6 +578,20 @@ export class Game {
     this.enemies.push(makeEnemy(type, x, d, speed, { offD: rand(-10, 10) }));
   }
 
+  spawnEscort() {
+    const p = this.player;
+    const type = Math.random() < 0.6 ? 'rammer' : 'tailgater';
+    let d = p.d - 300;
+    const c = this.road.center(d), hw = this.road.hw(d);
+    const x = c + (Math.random() < 0.5 ? -1 : 1) * rand(0.35, 0.65) * hw;
+    for (let i = 0; i < 6 && !this.clearAt(x, d, 60); i++) d -= 40;
+    this.enemies.push(makeEnemy(type, x, d, p.speed + 130, { offD: rand(-10, 10) }));
+    if (!this.escortWarned) {
+      this.escortWarned = true;
+      this.banner = { title: 'ESCORTS', sub: 'RAIDERS RIDING WITH THE DREADNOUGHT', t: 2, color: '#ff3048', warn: true };
+    }
+  }
+
   spawnPickup(force = null) {
     const p = this.player;
     let type = force;
@@ -629,6 +644,14 @@ export class Game {
       this.boss = makeBoss(this, this.W.bossHp + (this.lap - 1) * 2);
       this.enemies.push(this.boss);
       this.pickT = 1.2;
+      this.escortT = 5; // World 5+: raiders ride in with the Dreadnought
+    } else if (this.phase === 'boss' && this.D >= 4 && this.boss) {
+      this.escortT -= dt;
+      if (this.escortT <= 0) {
+        this.escortT = rand(6, 9);
+        const escorts = this.enemies.filter((e) => !e.wreck && e.type !== 'civ' && e.type !== 'boss').length;
+        if (escorts < 2) this.spawnEscort();
+      }
     }
   }
 

@@ -112,7 +112,7 @@ export function drawPanels(ctx, g, info, t) {
   label(ctx, 'NITRO  [SPACE]', R, 98, '#36e6ff');
   bar(ctx, R, 112, 196, 8, p.boost / 100, 24, () => '#ff3fb4');
 
-  label(ctx, 'DROP-POSTS  [SHIFT]', R, 130, '#36e6ff');
+  label(ctx, 'DROP-POSTS  [X]', R, 130, '#36e6ff');
   for (let i = 0; i < g.maxPosts; i++) {
     ctx.globalAlpha = i < g.posts ? 1 : 0.18;
     drawBollardIcon(ctx, 'drop', R + 9 + i * 21, 170, t, 1.6);

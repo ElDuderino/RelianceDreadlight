@@ -207,15 +207,18 @@ function updateBoss(g, e, dt) {
       target = ps + (p.d - 112 - e.d) * 2.4;
       e.desiredX = p.x;
       e.latMax = 75;
-      if (e.t > e.nextCharge && e.d > p.d - 150) { e.state = 'telegraph'; e.t = 0; g.sfx.horn(); }
+      if (e.t > e.nextCharge && e.d > p.d - 150) {
+        e.state = 'telegraph'; e.t = 0; g.sfx.horn();
+      }
       break;
     case 'telegraph':
       target = ps + (p.d - 118 - e.d) * 2.4;
-      if (e.t < 0.55) e.desiredX = p.x; // tracks, then locks
+      // a follow-up charge (World 4+) gives a shorter warning
+      if (e.t < (e.quick ? 0.35 : 0.55)) e.desiredX = p.x; // tracks, then locks
       else if (e.lockX === undefined) e.lockX = p.x;
       if (e.lockX !== undefined) e.desiredX = e.lockX;
       e.latMax = 120;
-      if (e.t > 1.0) { e.state = 'charge'; e.t = 0; e.lockX = e.lockX ?? p.x; g.sfx.siren(); }
+      if (e.t > (e.quick ? 0.7 : 1.0)) { e.state = 'charge'; e.t = 0; e.lockX = e.lockX ?? p.x; g.sfx.siren(); }
       break;
     case 'charge':
       target = ps + 300;
@@ -227,12 +230,20 @@ function updateBoss(g, e, dt) {
       target = ps - 150;
       e.desiredX = p.x + (e.x < p.x ? -50 : 50);
       e.latMax = 110;
-      if (e.d < p.d - 105) { e.state = 'follow'; e.t = 0; e.nextCharge = rand(Math.max(1.4, 3 - g.D * 0.2), 3.6); }
+      if (e.d < p.d - 105) {
+        e.t = 0;
+        // From World 4 the Dreadnought may come straight back for a second, faster charge.
+        const doubleChance = g.D < 3 ? 0 : g.D === 3 ? 0.5 : 0.75;
+        if (!e.quick && Math.random() < doubleChance) {
+          e.quick = true; e.state = 'telegraph'; g.sfx.horn();
+          g.popText(e.x, e.d + 40, 'DOUBLE CHARGE!', '#ff3048', 1.2);
+        } else { e.quick = false; e.state = 'follow'; e.nextCharge = rand(Math.max(1.4, 3 - g.D * 0.2), 3.6); }
+      }
       break;
     case 'stagger':
       target = ps - 150;
       e.desiredX = e.x;
-      if (e.t > 0.8 && e.d < p.d - 100) { e.state = 'follow'; e.t = 0; e.nextCharge = rand(1.6, 3); }
+      if (e.t > 0.8 && e.d < p.d - 100) { e.state = 'follow'; e.t = 0; e.quick = false; e.nextCharge = rand(1.6, 3); }
       break;
     case 'dying':
       target = approach(e.speed, 0, 200 * dt);
