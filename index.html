@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/rf-icon.svg">
+  <title>CRASH RATED - A Reliance Foundry Arcade Game</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #05010d; }
+    body {
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse at center, #1c0638 0%, #08020f 60%, #030007 100%);
+    }
+    #screen {
+      display: block;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      border-radius: 18px;
+      box-shadow: 0 0 60px rgba(255, 43, 214, 0.18), 0 0 140px rgba(54, 230, 255, 0.08);
+      background: #000;
+    }
+    :fullscreen #screen { border-radius: 0; }
+  </style>
+</head>
+<body>
+  <canvas id="screen" width="1280" height="720"></canvas>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
