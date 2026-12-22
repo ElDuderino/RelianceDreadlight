@@ -30,6 +30,12 @@ modules over `file://`. Any static host (GitHub Pages, S3, Netlify) works as-is.
 | Pause | P or Esc | |
 | Mute / CRT filter / Fullscreen | M / V / F | |
 
+### Phones and tablets
+
+Touch-first devices get on-screen controls automatically: slide the left thumb to steer, with NITRO, DROP and
+BRAKE under the right thumb. Gas is automatic. Landscape shows the full cabinet; portrait zooms in on the road.
+All of it lives in `src/ui/touch.js`, which desktops never load.
+
 ## How it plays
 
 - **Goal:** reach each world's **Danger Zone** before the clock runs out. Checkpoints add time. Then beat the **Dreadnought**.
@@ -64,6 +70,7 @@ src/
 
 - `?world=3` starts on a given world.
 - `?autopilot` lets the attract-mode AI drive a real game.
+- `?touch` forces the touch controls on, `?touch=0` forces them off.
 - `?turbo` lets slow or headless browsers catch up in real time.
 - `window.CR` exposes the current state for debugging.
 

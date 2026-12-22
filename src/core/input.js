@@ -25,6 +25,7 @@ export class Input {
     this.typed = [];
     this.padSteer = 0;
     this.padThrottle = 0;
+    this.touch = null; // set by ui/touch.js on phones and tablets
     for (const a of ACTIONS) { this.prev[a] = false; this.state[a] = false; this.latch[a] = false; }
 
     window.addEventListener('keydown', (e) => {
@@ -69,6 +70,8 @@ export class Input {
       for (let i = 0; i < p.buttons.length; i++) if (p.buttons[i].pressed && !this._padPrev?.[i]) this.anyLatch = true;
       this._padPrev = p.buttons.map((x) => x.pressed);
     }
+
+    if (this.touch) this.touch(raw);
 
     for (const a of ACTIONS) {
       if (raw[a] && !this.prev[a]) this.latch[a] = true;

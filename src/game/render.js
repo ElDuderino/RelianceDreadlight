@@ -3,6 +3,7 @@ import { PF_W, PF_H, SIDEWALK, makeCanvas, glowSprite, ellipse, TAU, RNG, clamp 
 import { SPR } from '../core/sprites.js';
 import { drawBollard, makeBollard } from './bollards.js';
 import { drawText, chromeText } from '../core/font.js';
+import { say } from '../core/platform.js';
 
 const lightCanvas = makeCanvas(PF_W, PF_H);
 const lctx = lightCanvas.getContext('2d');
@@ -698,7 +699,7 @@ export function renderOverlay(g, ctx, t) {
     const n = Math.max(0, Math.ceil(g.contT));
     const num = chromeText(String(n), 9, 'fire');
     ctx.drawImage(num, Math.round(PF_W / 2 - num.width / 2), 170);
-    if (Math.floor(t * 2) % 2) drawText(ctx, 'PRESS ENTER OR INSERT COIN', PF_W / 2, 270, { color: '#ffd23a', align: 'center' });
+    if (Math.floor(t * 2) % 2) drawText(ctx, say('PRESS ENTER OR INSERT COIN', 'TAP TO CONTINUE'), PF_W / 2, 270, { color: '#ffd23a', align: 'center' });
     drawText(ctx, 'SCORE IS KEPT', PF_W / 2, 290, { color: '#8a7ab0', align: 'center' });
   }
 

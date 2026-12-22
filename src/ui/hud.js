@@ -1,5 +1,6 @@
 // Cabinet-style side panels flanking the vertical playfield.
 import { W, H, PF_X, PF_W, makeCanvas, clamp } from '../core/util.js';
+import { say } from '../core/platform.js';
 import { drawText, chromeText } from '../core/font.js';
 import { SPR } from '../core/sprites.js';
 import { drawBollardIcon } from '../game/bollards.js';
@@ -109,10 +110,10 @@ export function drawPanels(ctx, g, info, t) {
   bar(ctx, R, 74, 160, 12, af, 20, () => (crit ? '#ffffff' : af > 0.6 ? '#7dff7a' : af > 0.3 ? '#ffd23a' : '#ff3048'));
   drawText(ctx, Math.ceil(p.armor) + '%', R + 196, 77, { color: '#ffffff', align: 'right' });
 
-  label(ctx, 'NITRO  [SPACE]', R, 98, '#36e6ff');
+  label(ctx, say('NITRO  [SPACE]', 'NITRO'), R, 98, '#36e6ff');
   bar(ctx, R, 112, 196, 8, p.boost / 100, 24, () => '#ff3fb4');
 
-  label(ctx, 'DROP-POSTS  [X]', R, 130, '#36e6ff');
+  label(ctx, say('DROP-POSTS  [X]', 'DROP-POSTS'), R, 130, '#36e6ff');
   for (let i = 0; i < g.maxPosts; i++) {
     ctx.globalAlpha = i < g.posts ? 1 : 0.18;
     drawBollardIcon(ctx, 'drop', R + 9 + i * 21, 170, t, 1.6);
@@ -142,7 +143,7 @@ export function drawPanels(ctx, g, info, t) {
     drawText(ctx, (g.cpIndex < 3 ? 'NEXT CP ' : 'ZONE IN ') + m + 'M', mx + 14, bot - 2, { color: '#ffffff' });
   }
 
-  drawText(ctx, 'ARROWS/WASD DRIVE', R, H - 26, { color: '#6a5a8a' });
-  drawText(ctx, 'P PAUSE  M MUTE  V CRT', R, H - 16, { color: '#6a5a8a' });
+  drawText(ctx, say('ARROWS/WASD DRIVE', ''), R, H - 26, { color: '#6a5a8a' });
+  drawText(ctx, say('P PAUSE  M MUTE  V CRT', ''), R, H - 16, { color: '#6a5a8a' });
   drawBrand(ctx, 'icon', W - 50, H - 50, 32, 'left');
 }

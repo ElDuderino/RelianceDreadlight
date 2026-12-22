@@ -1,5 +1,6 @@
 // CRASH RATED: boot, attract mode, play loop and high-score flow.
 import { W, H, PF_X, PF_W, PF_H, STEP, makeCanvas } from './core/util.js';
+import { TOUCH } from './core/platform.js';
 import { Input } from './core/input.js';
 import { Presenter } from './core/crt.js';
 import { buildSprites } from './core/sprites.js';
@@ -18,7 +19,7 @@ const screen = makeCanvas(W, H);
 const sctx = screen.getContext('2d');
 const pf = makeCanvas(PF_W, PF_H);
 const pctx = pf.getContext('2d');
-const presenter = new Presenter(document.getElementById('screen'));
+const presenter = new Presenter(document.getElementById('screen'), TOUCH);
 const input = new Input();
 const synth = new Synth();
 const music = new Music(synth);
@@ -112,6 +113,18 @@ window.addEventListener('keydown', (e) => {
   }
 });
 window.addEventListener('pointerdown', gesture);
+
+// phones and tablets only; desktops never load this module
+let touch = null;
+if (TOUCH) {
+  import('./ui/touch.js').then((m) => {
+    touch = m.initTouch({
+      input, synth, unlockAudio: gesture,
+      view: () => ({ state, phase: game?.phase, paused, crt: presenter.crt, muted: synth.muted }),
+      hidden: () => { if (state === 'play' && !paused && game.phase !== 'continue') { paused = true; music.setMuffle(true); } },
+    });
+  });
+}
 
 // ---------------------------------------------------------------- update
 function update(dt) {
@@ -256,7 +269,7 @@ function render(T) {
     }
     case 'initials': S.drawInitials(sctx, T, entry); break;
   }
-  presenter.present(screen, T);
+  presenter.present(touch ? touch.frame(screen, state === 'attract' ? demo : state === 'play' || state === 'gameover' ? game : null, T) : screen, T);
 }
 
 // ---------------------------------------------------------------- loop

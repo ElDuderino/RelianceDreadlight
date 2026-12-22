@@ -66,7 +66,8 @@ void main(){
 }`;
 
 export class Presenter {
-  constructor(canvas) {
+  // highp: phone GPUs really do run mediump at 16 bits, too coarse for the scanline and mask maths
+  constructor(canvas, highp = false) {
     this.canvas = canvas;
     this.crt = true;
     this.power = 1;
@@ -81,7 +82,7 @@ export class Presenter {
     };
     const prog = gl.createProgram();
     gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
-    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, highp ? FS.replace('mediump', 'highp') : FS));
     gl.linkProgram(prog);
     gl.useProgram(prog);
     this.prog = prog;

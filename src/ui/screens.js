@@ -1,5 +1,6 @@
 // Full-screen arcade pages: power-on, boot test, title, guides, high scores, initials.
 import { W, H, makeCanvas, glowSprite, TAU } from '../core/util.js';
+import { say } from '../core/platform.js';
 import { drawText, chromeText } from '../core/font.js';
 import { SPR } from '../core/sprites.js';
 import { drawBollardIcon } from '../game/bollards.js';
@@ -144,9 +145,9 @@ function center(ctx, img, y) { ctx.drawImage(img, Math.round(W / 2 - img.width /
 function footer(ctx, t, info) {
   const blink = Math.floor(t * 2) % 2;
   if (info.credits > 0) {
-    if (blink) drawText(ctx, 'PRESS ENTER TO START', W / 2, H - 34, { size: 2, color: '#ffd23a', align: 'center', shadow: '#3a1a00' });
+    if (blink) drawText(ctx, say('PRESS ENTER TO START', 'TAP TO START'), W / 2, H - 34, { size: 2, color: '#ffd23a', align: 'center', shadow: '#3a1a00' });
   } else if (blink) {
-    drawText(ctx, 'INSERT COIN [C]  OR PRESS ENTER', W / 2, H - 34, { size: 2, color: '#ffd23a', align: 'center', shadow: '#3a1a00' });
+    drawText(ctx, say('INSERT COIN [C]  OR PRESS ENTER', 'TAP TO START'), W / 2, H - 34, { size: 2, color: '#ffd23a', align: 'center', shadow: '#3a1a00' });
   }
   drawText(ctx, `CREDITS ${String(info.credits).padStart(2, '0')}`, W - 12, H - 12, { color: '#ffffff', align: 'right' });
   drawText(ctx, '1 COIN 1 PLAY', 12, H - 12, { color: '#8a7ab0' });
@@ -155,7 +156,7 @@ function footer(ctx, t, info) {
 export function drawPower(ctx, t) {
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   const a = 0.5 + 0.5 * Math.sin(t * 3);
-  drawText(ctx, 'CLICK OR PRESS ANY KEY', W / 2, H / 2 - 12, { size: 2, color: '#36e6ff', align: 'center', alpha: a });
+  drawText(ctx, say('CLICK OR PRESS ANY KEY', 'TAP THE SCREEN'), W / 2, H / 2 - 12, { size: 2, color: '#36e6ff', align: 'center', alpha: a });
   drawText(ctx, 'TO POWER ON THE CABINET', W / 2, H / 2 + 10, { size: 1, color: '#8a7ab0', align: 'center' });
   drawText(ctx, 'BEST WITH SOUND ON', W / 2, H - 30, { color: '#4a3a6a', align: 'center' });
 }
@@ -272,7 +273,7 @@ export function drawRaiders(ctx, t, info) {
   const cx = 470;
   ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fillRect(cx - 14, 60, 290, 300);
   drawText(ctx, 'CONTROLS', cx, 72, { size: 2, color: '#36e6ff' });
-  const ctl = [
+  const ctl = say([
     ['ARROWS / WASD', 'STEER, GAS, BRAKE'],
     ['SPACE', 'NITRO BOOST'],
     ['X / Z', 'DROP-POST BEHIND YOU'],
@@ -281,7 +282,16 @@ export function drawRaiders(ctx, t, info) {
     ['P / ESC', 'PAUSE'],
     ['M  /  V  /  F', 'MUTE / CRT / FULLSCREEN'],
     ['GAMEPAD', 'PLUG IN AND PLAY'],
-  ];
+  ], [
+    ['LEFT THUMB', 'SLIDE TO STEER'],
+    ['GAS', 'AUTOMATIC'],
+    ['BRAKE', 'HOLD TO SLOW DOWN'],
+    ['NITRO', 'HOLD TO BOOST'],
+    ['DROP', 'DROP-POST BEHIND YOU'],
+    ['TAP', 'START'],
+    ['SWIPE', 'BROWSE THESE PAGES'],
+    ['GAMEPAD', 'PAIR IT AND PLAY'],
+  ]);
   ctl.forEach(([k, v], i) => {
     drawText(ctx, k, cx, 100 + i * 22, { color: '#ffd23a' });
     drawText(ctx, v, cx + 6, 110 + i * 22, { color: '#ffffff' });
@@ -329,19 +339,19 @@ export function drawInitials(ctx, t, entry) {
     ctx.fillRect(x, 250, 50, 2);
     if (!active || Math.floor(t * 4) % 2 || entry.pos > 2) drawText(ctx, entry.chars[i], x + 25, 198, { size: 6, color: '#ffffff', align: 'center', shadow: '#5a1a8a' });
   }
-  drawText(ctx, 'UP/DOWN CHANGE   ENTER OR SPACE NEXT   OR JUST TYPE', W / 2, 290, { color: '#8a7ab0', align: 'center' });
+  drawText(ctx, say('UP/DOWN CHANGE   ENTER OR SPACE NEXT   OR JUST TYPE', 'TYPE THREE LETTERS'), W / 2, 290, { color: '#8a7ab0', align: 'center' });
 }
 
 export function drawPaused(ctx, t) {
   ctx.fillStyle = 'rgba(6,1,18,0.6)'; ctx.fillRect(0, 0, W, H);
   const img = chromeText('PAUSED', 5);
   center(ctx, img, H / 2 - 40);
-  if (Math.floor(t * 2) % 2) drawText(ctx, 'PRESS P TO RESUME', W / 2, H / 2 + 20, { size: 2, color: '#ffd23a', align: 'center' });
+  if (Math.floor(t * 2) % 2) drawText(ctx, say('PRESS P TO RESUME', 'TAP TO RESUME'), W / 2, H / 2 + 20, { size: 2, color: '#ffd23a', align: 'center' });
 }
 
 export function drawDemoOverlay(ctx, t, info) {
   if (Math.floor(t * 1.5) % 2) {
     drawText(ctx, 'DEMO PLAY', W / 2, 54, { size: 2, color: '#ffffff', align: 'center', shadow: '#000' });
   }
-  if (Math.floor(t * 2) % 2) drawText(ctx, info.credits > 0 ? 'PRESS ENTER' : 'INSERT COIN', W / 2, H - 60, { size: 2, color: '#ffd23a', align: 'center', shadow: '#000' });
+  if (Math.floor(t * 2) % 2) drawText(ctx, say(info.credits > 0 ? 'PRESS ENTER' : 'INSERT COIN', 'TAP TO START'), W / 2, H - 60, { size: 2, color: '#ffd23a', align: 'center', shadow: '#000' });
 }
